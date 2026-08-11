@@ -1,0 +1,172 @@
+import { useState } from "react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { Heart, Home, LifeBuoy, TrendingUp, Sparkles, LogOut, Shield, Crown, Bell, BookOpen, Users } from "lucide-react";
+import type { ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import { PIN_SESSION_KEY } from "@/lib/pin";
+import { fetchUserCommunityNotifications } from "@/lib/communityNotifications";
+import { NotificationHistoryModal } from "@/components/app/NotificationHistoryModal";
+import { MembershipExpiryBanner } from "@/components/app/MembershipExpiryBanner";
+
+const NAV = [
+  { to: "/app", label: "Beranda", icon: Home, isSos: false },
+  { to: "/healing", label: "Modul", icon: BookOpen, isSos: false },
+  { to: "/sos", label: "SOS", icon: LifeBuoy, isSos: true },
+  { to: "/komunitas", label: "Komunitas", icon: Users, isSos: false },
+  { to: "/progres", label: "Tren", icon: TrendingUp, isSos: false },
+] as const;
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { user, profile, isAdmin, isPremium, tierPlan, isBanned, signOut } = useAuth();
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdminRoute = pathname.startsWith("/admin");
+  const [notifHistoryOpen, setNotifHistoryOpen] = useState(false);
+
+  const { data: notifData } = useQuery({
+    queryKey: ["community-user-notifications", user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      return await fetchUserCommunityNotifications(user!.id);
+    },
+  });
+
+  const unreadCount = notifData?.unreadCount ?? 0;
+
+  const handleSignOut = async () => {
+    sessionStorage.removeItem(PIN_SESSION_KEY);
+    await signOut();
+    router.navigate({ to: "/auth", replace: true });
+  };
+
+  if (isBanned) {
+    return (
+      <div className="min-h-screen w-full grid place-items-center bg-background p-4 text-center">
+        <div className="max-w-md space-y-4 rounded-3xl border border-destructive/30 bg-card p-6 shadow-2xl">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-destructive/15 text-destructive">
+            <Shield className="h-8 w-8" />
+          </div>
+          <h2 className="font-display text-xl font-bold text-foreground">Akun Dinonaktifkan</h2>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Akun Anda (<strong>{profile?.email}</strong>) saat ini ditangguhkan / diblokir oleh administrator Teman Move On.
+            Anda tidak memiliki akses ke fitur aplikasi.
+          </p>
+          <button
+            onClick={handleSignOut}
+            className="w-full rounded-2xl bg-destructive py-3 text-xs font-bold text-destructive-foreground transition hover:opacity-90"
+          >
+            Keluar dari Akun
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (isAdminRoute) {
+    return <div className="min-h-screen w-full bg-background text-foreground">{children}</div>;
+  }
+
+  const isUpgradeRoute = pathname.startsWith("/upgrade");
+  const containerClass = isUpgradeRoute ? "max-w-6xl" : "max-w-3xl";
+
+  return (
+    <div className="min-h-screen bg-background pb-24">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+        <div className={`mx-auto flex ${containerClass} items-center justify-between px-4 py-3 transition-all duration-300`}>
+          <Link to="/app" className="flex items-center gap-2">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
+              <Heart className="h-4 w-4 fill-current" />
+            </span>
+            <span className="font-display text-base font-bold tracking-tight">Teman Move On</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/upgrade"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition hover:scale-[1.03] active:scale-95 cursor-pointer ${
+                isPremium
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-amber-600 text-white shadow-sm hover:bg-amber-700"
+              }`}
+            >
+              {isPremium ? (
+                <>
+                  <Crown className="h-3.5 w-3.5 fill-current" />
+                  <span className="capitalize">{tierPlan}</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Upgrade VIP</span>
+                </>
+              )}
+            </Link>
+
+            {/* Notification Bell Button Opening History Modal */}
+            <button
+              onClick={() => setNotifHistoryOpen(true)}
+              aria-label="Riwayat Notifikasi"
+              className="relative grid h-9 w-9 place-items-center rounded-xl border border-border text-foreground transition hover:bg-muted cursor-pointer"
+            >
+              <Bell className="h-4 w-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-xs animate-pulse">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </button>
+
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="grid h-9 w-9 place-items-center rounded-xl border border-border text-foreground transition hover:bg-muted"
+                aria-label="Panel admin"
+              >
+                <Shield className="h-4 w-4" />
+              </Link>
+            )}
+            <button
+              onClick={handleSignOut}
+              aria-label="Keluar"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-border text-foreground transition hover:bg-muted"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Membership Expiry Notification Banner */}
+      <MembershipExpiryBanner />
+
+      <main className={`mx-auto ${containerClass} px-4 py-5 transition-all duration-300`}>
+        <p className="sr-only">{profile?.email}</p>
+        {children}
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/95 backdrop-blur">
+        <div className="mx-auto grid max-w-3xl grid-cols-5">
+          {NAV.map(({ to, label, icon: Icon, isSos }) => (
+            <Link
+              key={to}
+              to={to}
+              className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition ${
+                isSos ? "text-sos hover:opacity-90 font-bold" : "text-muted-foreground"
+              }`}
+              activeProps={{ className: isSos ? "text-sos font-extrabold scale-105" : "text-primary font-bold" }}
+            >
+              <Icon className={`h-5 w-5 ${isSos ? "animate-pulse text-sos" : ""}`} />
+              {label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      {/* Notification History Modal */}
+      <NotificationHistoryModal
+        open={notifHistoryOpen}
+        onOpenChange={setNotifHistoryOpen}
+      />
+    </div>
+  );
+}
