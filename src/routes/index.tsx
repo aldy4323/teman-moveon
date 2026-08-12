@@ -43,22 +43,25 @@ export const Route = createFileRoute("/")({
 function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a href="#top" className="flex items-center gap-2 font-display font-bold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="text-base">Teman Move On</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
+        <a href="#top" className="flex items-center gap-2.5 group">
+          <div className="relative overflow-hidden rounded-xl border border-amber-400/50 bg-zinc-800 p-0.5 shadow-sm transition group-hover:scale-105">
+            <img src="/logo.png" alt="Teman Move On Community" className="h-9 w-9 object-cover rounded-lg" />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-base font-extrabold tracking-tight text-foreground">Teman Move On</span>
+            <span className="font-script text-sm font-bold text-amber-500 tracking-wide">Community</span>
+          </div>
         </a>
         <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
-          <a href="#fitur" className="hover:text-foreground">Fitur</a>
-          <a href="#demo" className="hover:text-foreground">Demo SOS</a>
-          <a href="#mentoring" className="hover:text-foreground">Private 1-on-1 Konsultasi</a>
-          <a href="#gratis" className="hover:text-foreground">Akses Gratis</a>
+          <a href="#fitur" className="hover:text-foreground transition">Fitur</a>
+          <a href="#demo" className="hover:text-foreground transition">Demo SOS</a>
+          <a href="#mentoring" className="hover:text-foreground transition">Private 1-on-1 Konsultasi</a>
+          <a href="#gratis" className="hover:text-foreground transition">Akses Gratis</a>
         </nav>
         <a
           href="/auth"
-          className="rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+          className="rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground shadow-sm transition hover:brightness-105 active:scale-95"
         >
           Masuk / Daftar
         </a>
@@ -72,11 +75,11 @@ function Hero() {
     <section id="top" className="relative overflow-hidden bg-hero-gradient">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-2 md:items-center md:gap-10 md:pb-24 md:pt-20">
         <div className="animate-[fade-up_0.7s_ease-out_both]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft/70 px-4 py-1.5 text-xs font-semibold text-primary sm:text-sm">
-            🌿 Ruang Aman Pemulihan Emosional & Luka Batin
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 sm:text-sm shadow-xs">
+            🌿 <span className="font-script text-base font-bold text-amber-600 dark:text-amber-400">Teman Move On Community</span> — Ruang Aman Pemulihan Emosional
           </span>
           <h1 className="mt-5 font-display text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
-            Pulihkan Luka Batin & <span className="text-gradient-teal">Ambil Alih Kendali</span> Emosimu, Kapan Pun Kamu Membutuhkannya
+            Pulihkan Luka Batin & <span className="text-gradient-teal">Ambil Alih Kendali</span> Emosimu
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Aplikasi jurnal emosi terstruktur, pertolongan pertama saat panik/cemas 24/7, dan modul pemulihan bertahap dalam satu tempat yang aman & privat.
@@ -366,14 +369,17 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 font-display font-bold">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-                <Leaf className="h-5 w-5" />
-              </span>
-              Teman Move On
+            <div className="flex items-center gap-3">
+              <div className="relative overflow-hidden rounded-xl border border-amber-400/50 bg-zinc-800 p-0.5 shadow-sm">
+                <img src="/logo.png" alt="Teman Move On Community" className="h-10 w-10 object-cover rounded-lg" />
+              </div>
+              <div className="flex flex-col leading-none">
+                <span className="font-display text-lg font-extrabold tracking-tight text-foreground">Teman Move On</span>
+                <span className="font-script text-base font-bold text-amber-500">Community</span>
+              </div>
             </div>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
-              Teman digital untuk perempuan yang sedang menavigasi trauma, cemas, dan pemulihan emosi melangkah maju (move on).
+              Ruang aman dan teman digital pemulihan emosional, melangkah bersama meraih kembali senyum dan ketenangan jiwa.
             </p>
             <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary-soft/50 px-4 py-3">
               <div className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground">

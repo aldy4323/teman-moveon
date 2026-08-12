@@ -118,7 +118,10 @@ function AuthPage() {
       return "Email atau kata sandi belum cocok. Periksa kembali penulisanmu.";
     }
     if (msg.includes("rate limit") || msg.includes("too many requests")) {
-      return "Terlalu banyak percobaan pendaftaran. Tunggu beberapa saat lalu coba lagi.";
+      return "Terlalu banyak percobaan pendaftaran dalam waktu singkat (Batas Kuota Supabase). Silakan tunggu 1-5 menit lalu coba lagi, atau masuk dengan akun yang sudah ada.";
+    }
+    if (msg.includes("invalid") && (msg.includes("email") || msg.includes("address"))) {
+      return "Alamat email tidak valid. Pastikan format email sudah benar (contoh: nama@gmail.com).";
     }
     return errMessage || "Pendaftaran belum berhasil. Silakan coba lagi.";
   };
@@ -228,11 +231,14 @@ function AuthPage() {
   return (
     <div className="min-h-screen bg-hero-gradient px-4 py-12">
       <div className="mx-auto w-full max-w-md">
-        <Link to="/" className="mx-auto flex w-fit items-center gap-2">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-primary text-primary-foreground">
-            <Heart className="h-5 w-5" />
-          </span>
-          <span className="font-display text-lg font-bold">Teman Move On</span>
+        <Link to="/" className="mx-auto flex w-fit items-center gap-3 group">
+          <div className="relative overflow-hidden rounded-2xl border border-amber-400/50 bg-zinc-800 p-1 shadow-md transition group-hover:scale-105">
+            <img src="/logo.png" alt="Teman Move On Community" className="h-12 w-12 object-cover rounded-xl" />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-xl font-extrabold tracking-tight text-foreground">Teman Move On</span>
+            <span className="font-script text-base font-bold text-amber-500">Community</span>
+          </div>
         </Link>
 
         <div className="mt-6 rounded-3xl border border-border/70 bg-card p-6 shadow-[var(--shadow-soft)]">

@@ -111,6 +111,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       roles = [{ role: initialRole }];
     }
 
+    // Auto-promote admin email (admin@gmail.com) to admin role in database & state
+    const ADMIN_EMAILS = ["admin@gmail.com"];
+    if (userEmail && ADMIN_EMAILS.includes(userEmail.toLowerCase())) {
+      const hasAdmin = roles?.some((r) => r.role === "admin");
+      if (!hasAdmin) {
+        await supabase
+          .from("user_roles")
+          .upsert({ user_id: userId, role: "admin" }, { onConflict: "user_id,role" });
+        roles = [...(roles || []), { role: "admin" }];
+      }
+    }
+
     const currentProfile = (prof as Profile) ?? null;
 
     // Check if account is banned
