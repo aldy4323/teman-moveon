@@ -5,7 +5,7 @@ import { t as useQuery } from "../_libs/tanstack__react-query.mjs";
 import { r as useAuth } from "./useAuth-C4i3S9PA.mjs";
 import { t as Button } from "./button-DRsC1qZi.mjs";
 import { t as Input } from "./input-DicJzR9-.mjs";
-import { At as ChevronRight, C as Sparkles, Ct as Compass, Et as CircleQuestionMark, L as Play, Lt as BookOpen, M as RefreshCw, Ot as CircleCheck, Q as Lock, T as ShieldCheck, ht as FileText, k as Search, r as X } from "../_libs/lucide-react.mjs";
+import { At as ChevronRight, C as Sparkles, Ct as Compass, Et as CircleQuestionMark, L as Play, M as RefreshCw, Ot as CircleCheck, Q as Lock, Rt as BookOpen, T as ShieldCheck, ht as FileText, k as Search, r as X } from "../_libs/lucide-react.mjs";
 import { a as fetchMaterialsByCondition, c as searchMaterials, i as fetchMaterialsByCategory, n as fetchDiscoveryQuestions, o as fetchMaterialsByQuestion, r as fetchMaterialCategories, s as fetchUserConditions, t as DEFAULT_CATEGORIES } from "./discovery-Bw0Bf1hb.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/discovery-BYUoxGDb.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

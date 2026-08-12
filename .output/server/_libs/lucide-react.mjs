@@ -267,6 +267,74 @@ var Bot = createLucideIcon("bot", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var BrainCircuit = createLucideIcon("brain-circuit", [
+	["path", {
+		d: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z",
+		key: "l5xja"
+	}],
+	["path", {
+		d: "M9 13a4.5 4.5 0 0 0 3-4",
+		key: "10igwf"
+	}],
+	["path", {
+		d: "M6.003 5.125A3 3 0 0 0 6.401 6.5",
+		key: "105sqy"
+	}],
+	["path", {
+		d: "M3.477 10.896a4 4 0 0 1 .585-.396",
+		key: "ql3yin"
+	}],
+	["path", {
+		d: "M6 18a4 4 0 0 1-1.967-.516",
+		key: "2e4loj"
+	}],
+	["path", {
+		d: "M12 13h4",
+		key: "1ku699"
+	}],
+	["path", {
+		d: "M12 18h6a2 2 0 0 1 2 2v1",
+		key: "105ag5"
+	}],
+	["path", {
+		d: "M12 8h8",
+		key: "1lhi5i"
+	}],
+	["path", {
+		d: "M16 8V5a2 2 0 0 1 2-2",
+		key: "u6izg6"
+	}],
+	["circle", {
+		cx: "16",
+		cy: "13",
+		r: ".5",
+		key: "ry7gng"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "3",
+		r: ".5",
+		key: "1aiba7"
+	}],
+	["circle", {
+		cx: "20",
+		cy: "21",
+		r: ".5",
+		key: "yhc1fs"
+	}],
+	["circle", {
+		cx: "20",
+		cy: "8",
+		r: ".5",
+		key: "1e43v0"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Building2 = createLucideIcon("building-2", [
 	["path", {
 		d: "M10 12h4",
@@ -1922,4 +1990,4 @@ var Zap = createLucideIcon("zap", [["path", {
 	key: "1xq2db"
 }]]);
 //#endregion
-export { LoaderCircle as $, RotateCcw as A, ChevronRight as At, PenLine as B, ArrowUp as Bt, Sparkles as C, Compass as Ct, Settings as D, CirclePlay as Dt, ShieldAlert as E, CircleQuestionMark as Et, QrCode as F, Building2 as Ft, Minus as G, Activity as Gt, PartyPopper as H, ArrowRight as Ht, Plus as I, Bot as It, MessageCircleOff as J, MessageSquare as K, Play as L, BookOpen as Lt, RefreshCw as M, Check as Mt, Radio as N, CheckCheck as Nt, Send as O, CircleCheck as Ot, Quote as P, Calendar as Pt, Lock as Q, Phone as R, Bell as Rt, SquareCheckBig as S, CornerDownRight as St, ShieldCheck as T, CircleX as Tt, NotebookPen as U, ArrowLeft as Ut, Pause as V, ArrowUpRight as Vt, Moon as W, ArrowDown as Wt, Mail as X, MessageCircleHeart as Y, LogOut as Z, Trash2 as _, Eye as _t, WifiOff as a, KeyRound as at, Star as b, Crown as bt, VolumeX as c, Heart as ct, Users as d, Headphones as dt, Link2 as et, User as f, HardDrive as ft, TrendingDown as g, FileHeadphone as gt, TrendingUp as h, FileText as ht, Wifi as i, Layers as it, Rewind as j, ChevronLeft as jt, Search as k, CircleAlert as kt, Volume2 as l, HeartPulse as lt, TriangleAlert as m, FingerprintPattern as mt, Youtube as n, Leaf as nt, Waves as o, House as ot, UserCheck as p, Funnel as pt, MessageCircle as q, X as r, LayoutDashboard as rt, Wallet as s, History as st, Zap as t, LifeBuoy as tt, Video as u, HeartHandshake as ut, Timer as v, EyeOff as vt, Shield as w, Clock as wt, Square as x, CreditCard as xt, Tag as y, ExternalLink as yt, Pen as z, Ban as zt };
+export { LoaderCircle as $, RotateCcw as A, ChevronRight as At, PenLine as B, Ban as Bt, Sparkles as C, Compass as Ct, Settings as D, CirclePlay as Dt, ShieldAlert as E, CircleQuestionMark as Et, QrCode as F, Building2 as Ft, Minus as G, ArrowDown as Gt, PartyPopper as H, ArrowUpRight as Ht, Plus as I, BrainCircuit as It, MessageCircleOff as J, MessageSquare as K, Activity as Kt, Play as L, Bot as Lt, RefreshCw as M, Check as Mt, Radio as N, CheckCheck as Nt, Send as O, CircleCheck as Ot, Quote as P, Calendar as Pt, Lock as Q, Phone as R, BookOpen as Rt, SquareCheckBig as S, CornerDownRight as St, ShieldCheck as T, CircleX as Tt, NotebookPen as U, ArrowRight as Ut, Pause as V, ArrowUp as Vt, Moon as W, ArrowLeft as Wt, Mail as X, MessageCircleHeart as Y, LogOut as Z, Trash2 as _, Eye as _t, WifiOff as a, KeyRound as at, Star as b, Crown as bt, VolumeX as c, Heart as ct, Users as d, Headphones as dt, Link2 as et, User as f, HardDrive as ft, TrendingDown as g, FileHeadphone as gt, TrendingUp as h, FileText as ht, Wifi as i, Layers as it, Rewind as j, ChevronLeft as jt, Search as k, CircleAlert as kt, Volume2 as l, HeartPulse as lt, TriangleAlert as m, FingerprintPattern as mt, Youtube as n, Leaf as nt, Waves as o, House as ot, UserCheck as p, Funnel as pt, MessageCircle as q, X as r, LayoutDashboard as rt, Wallet as s, History as st, Zap as t, LifeBuoy as tt, Video as u, HeartHandshake as ut, Timer as v, EyeOff as vt, Shield as w, Clock as wt, Square as x, CreditCard as xt, Tag as y, ExternalLink as yt, Pen as z, Bell as zt };

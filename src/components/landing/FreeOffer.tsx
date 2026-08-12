@@ -2,20 +2,20 @@ import { CheckCircle2, ArrowRight, ShieldCheck, Sparkles, HeartPulse, NotebookPe
 
 export function FreeOffer() {
   return (
-    <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-primary/20 bg-gradient-to-b from-card via-background to-primary-soft/30 p-6 shadow-[var(--shadow-lav)] sm:p-10 md:p-12">
+    <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] border border-amber-500/30 bg-gradient-to-b from-card via-background to-amber-500/10 p-6 shadow-[var(--shadow-soft)] sm:p-10 md:p-12">
       {/* Background glow effects */}
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-sos/10 blur-3xl" />
 
       {/* Header Banner */}
       <div className="relative text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary sm:text-sm">
-          <Sparkles className="h-4 w-4" /> Penawaran Istimewa · Akses Fitur Starter Gratis
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 sm:text-sm">
+          <Sparkles className="h-4 w-4 text-amber-500" /> Penawaran Istimewa · Akses Fitur Starter Gratis
         </div>
 
         <h3 className="mt-5 font-display text-3xl font-black tracking-tight text-foreground sm:text-4xl md:text-5xl">
           Mulai Pemulihan Emosionalmu Hari Ini <br className="hidden sm:inline" />
-          <span className="text-gradient-teal">Tanpa Biaya, Tanpa Kartu Kredit</span>
+          <span className="text-gradient-brand">Tanpa Biaya, Tanpa Kartu Kredit</span>
         </h3>
 
         <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
@@ -29,7 +29,7 @@ export function FreeOffer() {
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Paket Pemulihan Starter</span>
             <div className="mt-1 flex items-baseline gap-3">
-              <span className="font-display text-3xl font-black text-primary sm:text-4xl">Rp 0</span>
+              <span className="font-display text-3xl font-black text-amber-500 sm:text-4xl">Rp 0</span>
               <span className="text-sm font-semibold text-muted-foreground line-through">Rp 149.000</span>
               <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                 100% GRATIS DICOBA
@@ -37,7 +37,7 @@ export function FreeOffer() {
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 text-primary" />
+            <ShieldCheck className="h-4 w-4 text-amber-500" />
             <span>Tanpa Komitmen · Registrasi 10 Detik</span>
           </div>
         </div>
@@ -46,8 +46,8 @@ export function FreeOffer() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             {
-              title: "5 Sesi AI Life Coach & Psikolog / 5 Jam",
-              desc: "Teman curhat & pendampingan emosi 24/7 yang aman dan solutif.",
+              title: "5 Sesi AI Life Coach & Counsel / Hari",
+              desc: "Teman curhat & pendampingan emosi 24/7 R.A.S.A yang aman.",
               icon: Zap,
               highlight: true,
             },
@@ -58,11 +58,11 @@ export function FreeOffer() {
             },
             {
               title: "Smart Mood Journal & Metodologi R.A.S.A",
-              desc: "Catat emosi harian, lacak grafik mood, dan rilis luka batin.",
+              desc: "Catat emosi harian, lacak grafik mood delta, dan rilis luka batin.",
               icon: NotebookPen,
             },
             {
-              title: "Modul Guided Healing Path 7-Hari",
+              title: "Modul Guided Move On Journey 7-Hari",
               desc: "Langkah terstruktur pemulihan trauma & kecemasan bertahap.",
               icon: Sparkles,
             },
@@ -83,18 +83,18 @@ export function FreeOffer() {
                 key={idx}
                 className={`flex items-start gap-3.5 rounded-2xl p-3.5 transition-all ${
                   item.highlight
-                    ? "border border-primary/20 bg-primary-soft/50 dark:bg-primary-soft/20"
+                    ? "border border-amber-500/30 bg-amber-500/10"
                     : "hover:bg-muted/50"
                 }`}
               >
-                <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
+                <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-500 text-amber-950 font-bold">
                   <IconComponent className="h-4 w-4" />
                 </div>
                 <div>
                   <h4 className="flex items-center gap-2 text-sm font-bold text-foreground">
                     {item.title}
                     {item.highlight && (
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
+                      <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
                         Populer
                       </span>
                     )}
@@ -110,7 +110,7 @@ export function FreeOffer() {
         <div className="mt-8 flex flex-col items-center justify-center border-t border-border pt-8 text-center">
           <a
             href="/auth"
-            className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-[var(--shadow-soft)] transition-all hover:scale-[1.02] hover:brightness-110 sm:w-auto sm:text-lg"
+            className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-amber-500 hover:bg-amber-600 px-8 py-4 text-base font-bold text-amber-950 shadow-[var(--shadow-soft)] transition-all hover:scale-[1.02] hover:brightness-110 sm:w-auto sm:text-lg"
           >
             <span>Klaim Akun Pemulihan Gratis Kamu Sekarang</span>
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -121,10 +121,10 @@ export function FreeOffer() {
               <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Akses Langsung dalam 10 Detik
             </span>
             <span className="flex items-center gap-1.5">
-              <Lock className="h-4 w-4 text-primary" /> 100% Privat & Terenkripsi
+              <Lock className="h-4 w-4 text-amber-500" /> 100% Privat & Terenkripsi
             </span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-primary" /> Tanpa Kartu Kredit
+              <ShieldCheck className="h-4 w-4 text-amber-500" /> Tanpa Kartu Kredit
             </span>
           </div>
         </div>

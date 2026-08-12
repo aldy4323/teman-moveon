@@ -148,8 +148,9 @@
 
 @utility bg-hero-gradient {
   background:
-    radial-gradient(ellipse 80% 60% at 15% 10%, color-mix(in oklab, var(--secondary) 25%, transparent), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 20%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 15% 10%, color-mix(in oklab, var(--secondary) 22%, transparent), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 85%, color-mix(in oklab, var(--sos) 12%, transparent), transparent 70%),
     var(--background);
 }
 
@@ -166,4 +167,23 @@
   background-clip: text;
   color: transparent;
 }
+
+@utility text-gradient-brand {
+  background: linear-gradient(135deg, #F59E0B 0%, #FF8A65 45%, #2BB49E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-coral {
+  background: linear-gradient(120deg, #EF4444 0%, #FF8A65 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-glow {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(255, 138, 101, 0.08) 50%, rgba(43, 180, 158, 0.1) 100%);
+}
+
 

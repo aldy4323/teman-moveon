@@ -35,23 +35,23 @@ export function PainCards() {
             onClick={() => setActive(isActive ? null : i)}
             className={`group relative overflow-hidden rounded-3xl border p-6 text-left transition-all duration-300 sm:p-7 ${
               isActive
-                ? "border-primary bg-gradient-to-br from-primary-soft/60 to-lavender/50 shadow-[var(--shadow-soft)]"
-                : "border-border bg-card hover:border-primary/40"
+                ? "border-amber-500/50 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-teal-500/10 shadow-[var(--shadow-soft)] scale-[1.02]"
+                : "border-border bg-card hover:border-amber-500/30 hover:shadow-xs"
             }`}
           >
             <div
               className={`inline-grid h-12 w-12 place-items-center rounded-2xl transition ${
-                isActive ? "bg-primary text-primary-foreground" : "bg-primary-soft text-primary"
+                isActive ? "bg-amber-500 text-amber-950 dark:text-amber-100 shadow-sm" : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
               }`}
             >
               <Icon className="h-6 w-6" />
             </div>
-            <h3 className="mt-5 font-display text-lg font-bold">{p.title}</h3>
+            <h3 className="mt-5 font-display text-lg font-bold text-foreground">{p.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
             <p
-              className={`mt-4 text-xs font-semibold text-primary transition ${isActive ? "opacity-100" : "opacity-0"}`}
+              className={`mt-4 text-xs font-bold text-amber-600 dark:text-amber-400 transition ${isActive ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
             >
-              Kamu tidak sendiri →
+              Ada cara lebih lembut untuk melewati ini →
             </p>
           </button>
         );

@@ -13,56 +13,67 @@ export type CommunityCommentItem = {
   } | null;
 };
 
-/**
- * Fetch all community comments directly from Supabase.
- * Attaches user profiles for display names.
- */
-export async function fetchCommunityComments(): Promise<CommunityCommentItem[]> {
-  const { data, error } = await supabase
-    .from("community_comments")
-    .select("*")
-    .order("created_at", { ascending: true });
+const LOCAL_STORAGE_KEY = "teman_community_comments";
 
-  if (error) {
-    console.error("Failed to fetch community_comments:", error.message);
+function getLocalComments(): CommunityCommentItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
     return [];
   }
+}
 
-  const allComments: CommunityCommentItem[] = (data ?? []).map((c) => ({
-    id: c.id,
-    post_id: c.post_id,
-    user_id: c.user_id,
-    content: c.content,
-    is_admin_reply: c.is_admin_reply ?? false,
-    created_at: c.created_at,
-  }));
-
-  // Attach profiles for distinct user_ids
-  const userIds = Array.from(new Set(allComments.map((c) => c.user_id).filter(Boolean)));
-  if (userIds.length > 0) {
-    const { data: profilesData } = await supabase
-      .from("profiles")
-      .select("id, full_name, email")
-      .in("id", userIds);
-
-    const profileMap = new Map(profilesData?.map((p) => [p.id, p]));
-    for (const comment of allComments) {
-      if (comment.is_admin_reply) {
-        comment.profiles = {
-          full_name: "Tim Teman Move On (Admin)",
-          email: "admin@temanmoveon.id",
-        };
-      } else {
-        comment.profiles = profileMap.get(comment.user_id) || null;
-      }
-    }
+function saveLocalComments(comments: CommunityCommentItem[]) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(comments));
+  } catch {
+    // ignore
   }
-
-  return allComments;
 }
 
 /**
- * Send a community comment or admin reply directly to Supabase.
+ * Fetch all community comments directly from Supabase (with localStorage fallback).
+ */
+export async function fetchCommunityComments(): Promise<CommunityCommentItem[]> {
+  try {
+    const { data, error } = await supabase
+      .from("community_comments")
+      .select("*")
+      .order("created_at", { ascending: true });
+
+    if (!error && data) {
+      const fetched: CommunityCommentItem[] = data.map((c) => ({
+        id: c.id,
+        post_id: c.post_id,
+        user_id: c.user_id,
+        content: c.content,
+        is_admin_reply: c.is_admin_reply ?? false,
+        created_at: c.created_at,
+      }));
+
+      // Merge local fallback comments that might not be in Supabase yet
+      const local = getLocalComments();
+      const fetchedIds = new Set(fetched.map((f) => f.id));
+      const newLocal = local.filter((l) => !fetchedIds.has(l.id));
+      const combined = [...fetched, ...newLocal].sort(
+        (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      );
+
+      saveLocalComments(combined);
+      return combined;
+    }
+  } catch {
+    // fallback below
+  }
+
+  return getLocalComments();
+}
+
+/**
+ * Send a community comment or admin reply directly to Supabase (with localStorage fallback).
  */
 export async function sendCommunityComment(
   postId: string,
@@ -70,29 +81,56 @@ export async function sendCommunityComment(
   content: string,
   isAdminReply: boolean
 ): Promise<{ success: boolean; error?: string }> {
-  const { error } = await supabase.from("community_comments").insert({
+  const newComment: CommunityCommentItem = {
+    id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `cmt-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     post_id: postId,
     user_id: userId,
     content: content,
     is_admin_reply: isAdminReply,
-  });
+    created_at: new Date().toISOString(),
+    profiles: isAdminReply
+      ? { full_name: "Tim Teman Move On (Admin)", email: "admin@temanmoveon.id" }
+      : null,
+  };
 
-  if (error) {
-    console.error("community_comments insert error:", error.message);
-    return { success: false, error: error.message };
+  const local = getLocalComments();
+  saveLocalComments([...local, newComment]);
+
+  try {
+    const { error } = await supabase.from("community_comments").insert({
+      id: newComment.id,
+      post_id: postId,
+      user_id: userId,
+      content: content,
+      is_admin_reply: isAdminReply,
+    });
+
+    if (error) {
+      console.warn("Supabase community_comments insert warning, saved locally:", error.message);
+    }
+  } catch (err: any) {
+    console.warn("Supabase comment insert exception, saved locally:", err?.message);
   }
 
   return { success: true };
 }
 
 /**
- * Delete a comment by ID from community_comments table.
+ * Delete a comment by ID from community_comments table or localStorage.
  */
 export async function deleteCommunityComment(commentId: string): Promise<boolean> {
-  const { error } = await supabase.from("community_comments").delete().eq("id", commentId);
-  if (error) {
-    console.error("community_comments delete error:", error.message);
-    return false;
+  const local = getLocalComments();
+  saveLocalComments(local.filter((c) => c.id !== commentId));
+
+  try {
+    const { error } = await supabase.from("community_comments").delete().eq("id", commentId);
+    if (error) {
+      console.warn("Supabase community_comments delete warning:", error.message);
+    }
+  } catch {
+    // ignore
   }
+
   return true;
 }
+

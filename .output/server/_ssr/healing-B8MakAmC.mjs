@@ -5,7 +5,7 @@ import { o as require_jsx_runtime, s as require_react } from "../_libs/@radix-ui
 import { t as useQuery } from "../_libs/tanstack__react-query.mjs";
 import { r as useAuth } from "./useAuth-C4i3S9PA.mjs";
 import { t as Button } from "./button-DRsC1qZi.mjs";
-import { C as Sparkles, Lt as BookOpen, Ot as CircleCheck, Q as Lock, r as X, ut as HeartHandshake } from "../_libs/lucide-react.mjs";
+import { C as Sparkles, Ot as CircleCheck, Q as Lock, Rt as BookOpen, r as X, ut as HeartHandshake } from "../_libs/lucide-react.mjs";
 import { n as parseAudioUrl, t as AudioPlayer } from "./AudioPlayer-C9d1hTvW.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/healing-B8MakAmC.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

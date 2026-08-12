@@ -258,8 +258,8 @@ function UpgradePage() {
         </button>
 
         {isPremium && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-600">
-            <Crown className="h-3.5 w-3.5 fill-current" /> Status VIP Aktif
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
+            <Crown className="h-3.5 w-3.5 fill-amber-500 text-amber-500" /> Status VIP Aktif
           </span>
         )}
       </div>
@@ -320,13 +320,13 @@ function UpgradePage() {
         </div>
       )}
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 p-6 sm:p-10 text-white shadow-2xl border border-emerald-500/30">
-        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
+      {/* Hero Section - Aligned with Teman Move On Logo Colors */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-amber-950/80 to-slate-950 p-6 sm:p-10 text-white shadow-2xl border border-amber-500/30">
+        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-3.5 py-1 text-xs font-bold text-emerald-300 border border-emerald-400/30">
+          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-400/30">
             <Crown className="h-4 w-4 text-amber-400 fill-amber-400" />
             <span>Investasi Terbaik Pemulihan Emosimu</span>
           </div>
@@ -335,19 +335,19 @@ function UpgradePage() {
             Pulihkan Diri & Melangkah Maju dengan Akses VIP Teman Move On
           </h1>
 
-          <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+          <p className="text-sm sm:text-base text-amber-100/90 leading-relaxed">
             Dapatkan pendampingan Konsultasi AI 24/7 tanpa batas harian, modul audio First Aid relaksasi, dan ruang komunitas privat yang aman.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-emerald-200">
+          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-amber-200/90">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Akses Langsung Aktif
+              <CheckCircle2 className="h-4 w-4 text-amber-400" /> Akses Langsung Aktif
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Transaksi Aman via Mayar.id
+              <CheckCircle2 className="h-4 w-4 text-amber-400" /> Transaksi Aman via Mayar.id
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Kerahasiaan Terjamin
+              <CheckCircle2 className="h-4 w-4 text-amber-400" /> Kerahasiaan Terjamin
             </span>
           </div>
         </div>
@@ -397,19 +397,19 @@ function UpgradePage() {
                     onClick={() => setSelectedPlanId(plan.id)}
                     className={`relative flex flex-col justify-between rounded-3xl border p-5 sm:p-6 transition-all duration-200 cursor-pointer overflow-hidden ${
                       plan.popular
-                        ? "border-emerald-500 bg-gradient-to-b from-emerald-500/10 via-card to-card shadow-xl ring-2 ring-emerald-500/30 scale-[1.01]"
+                        ? "border-amber-500 bg-gradient-to-b from-amber-500/10 via-card to-card shadow-xl ring-2 ring-amber-500/30 scale-[1.01]"
                         : isSelected
-                        ? "border-primary bg-card shadow-lg ring-1 ring-primary/40"
-                        : "border-border/80 bg-card hover:border-emerald-500/40 hover:shadow-md"
+                        ? "border-amber-500 bg-card shadow-lg ring-1 ring-amber-500/40"
+                        : "border-border/80 bg-card hover:border-amber-500/40 hover:shadow-md"
                     }`}
                   >
                     {/* Badge Header */}
                     {plan.badge && (
                       <div className="mb-3 flex justify-end">
                         <span
-                          className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider shadow-xs ${
+                          className={`rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider shadow-xs ${
                             plan.popular
-                              ? "bg-emerald-600 text-white"
+                              ? "bg-amber-500 text-stone-950"
                               : "bg-primary/15 text-primary border border-primary/20"
                           }`}
                         >
@@ -420,7 +420,7 @@ function UpgradePage() {
 
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-600">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
                           <Icon className="h-5.5 w-5.5" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -449,12 +449,12 @@ function UpgradePage() {
 
                       <div className="space-y-2.5">
                         <p className="text-xs font-bold text-foreground flex items-center gap-1">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Key Features:
+                          <CheckCircle2 className="h-3.5 w-3.5 text-amber-500" /> Key Features:
                         </p>
                         <ul className="space-y-2 text-xs text-muted-foreground">
                           {plan.benefits.map((b, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <Check className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                               <span className="leading-snug text-foreground/90">{b}</span>
                             </li>
                           ))}
@@ -477,7 +477,7 @@ function UpgradePage() {
                         disabled={Boolean(loadingPlan)}
                         className={`w-full rounded-2xl py-5 text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer ${
                           plan.popular || isSelected
-                            ? "bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/20"
+                            ? "bg-amber-500 hover:bg-amber-600 text-stone-950 shadow-amber-500/20 font-extrabold"
                             : "bg-muted text-foreground hover:bg-border"
                         }`}
                       >
@@ -485,7 +485,7 @@ function UpgradePage() {
                           "Memproses..."
                         ) : (
                           <span className="flex items-center justify-center gap-2">
-                            <Sparkles className="h-4 w-4 text-amber-300" />
+                            <Sparkles className="h-4 w-4 text-stone-950" />
                             Pilih & Upgrade
                           </span>
                         )}

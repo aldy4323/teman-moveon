@@ -205,22 +205,22 @@ function Dashboard() {
               };
 
         return (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-4 sm:p-4.5 shadow-xs transition-all hover:border-emerald-500/30">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-4.5 shadow-xs transition-all hover:border-amber-500/40">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-xs">
-                <Crown className="h-5 w-5 fill-emerald-200 text-emerald-100" />
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-amber-500 text-stone-950 shadow-xs">
+                <Crown className="h-5 w-5 fill-stone-950 text-stone-950" />
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="font-display text-sm font-bold text-foreground">
-                    Membership: <span className="text-emerald-600 dark:text-emerald-400">{tierInfo.label}</span>
+                    Membership: <span className="text-amber-600 dark:text-amber-400 font-extrabold">{tierInfo.label}</span>
                   </h2>
                   <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
                     tierInfo.isPaid && isPremium
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30 font-bold"
                       : "bg-muted text-muted-foreground border-border"
                   }`}>
-                    {tierInfo.isPaid && isPremium && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />}
+                    {tierInfo.isPaid && isPremium && <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />}
                     {tierInfo.isPaid && isPremium ? "Aktif" : "Gratis"}
                   </span>
                 </div>
