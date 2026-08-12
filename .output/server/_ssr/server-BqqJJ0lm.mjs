@@ -1027,7 +1027,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-Cd1lrq4-.mjs"),
+		import("./router-Cz4_SMO9.mjs"),
 		import("./start-BLAnNe-r.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);
