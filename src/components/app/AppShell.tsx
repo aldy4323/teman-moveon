@@ -75,8 +75,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className={`mx-auto flex ${containerClass} items-center justify-between px-4 py-3 transition-all duration-300`}>
           <Link to="/app" className="flex items-center gap-2.5 group">
-            <div className="relative overflow-hidden rounded-xl border border-amber-400/40 bg-zinc-800 p-0.5 shadow-sm transition group-hover:scale-105">
-              <img src="/logo.png" alt="Teman Move On Community" className="h-8 w-8 object-cover rounded-lg" />
+            <div className="relative overflow-hidden rounded-full border-2 border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm transition group-hover:scale-105">
+              <img src="/logo-icon.png" alt="Teman Move On Community" className="h-8 w-8 object-cover rounded-full" />
             </div>
             <div className="flex flex-col leading-tight">
               <span className="font-display text-base font-extrabold tracking-tight text-foreground">Teman Move On</span>

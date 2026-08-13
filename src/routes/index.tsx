@@ -49,8 +49,8 @@ function Nav() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5 group">
-          <div className="relative overflow-hidden rounded-xl border border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm transition group-hover:scale-105">
-            <img src="/logo.png" alt="Teman Move On Community" className="h-9 w-9 object-cover rounded-lg" />
+          <div className="relative overflow-hidden rounded-full border-2 border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm transition group-hover:scale-105">
+            <img src="/logo-icon.png" alt="Teman Move On Community" className="h-9 w-9 object-cover rounded-full" />
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-display text-base font-extrabold tracking-tight text-foreground">Teman Move On</span>
@@ -171,14 +171,14 @@ const FEATURES = [
     tag: "MJ-01 · MJ-03",
     title: "Smart Mood Journal & R.A.S.A",
     body: "Track intensitas mood 1-10, coaching prompt terpandu R.A.S.A, dan perbandingan skor sebelum-sesudah sesi (Mood Delta).",
-    color: "from-amber-500/20 to-teal-500/10",
+    color: "from-amber-500/20 to-rose-500/10",
   },
   {
     icon: BrainCircuit,
     tag: "AI-01",
     title: "AI Life Coach & Counsel 24/7",
     body: "Konsultasi empatis 24/7 bersama AI pendamping yang terlatih berbasis R.A.S.A Framework.",
-    color: "from-teal-500/20 to-amber-500/10",
+    color: "from-rose-500/20 to-amber-500/10",
   },
   {
     icon: Sparkles,
@@ -192,14 +192,14 @@ const FEATURES = [
     tag: "MEM-03",
     title: "Komunitas 'Saling Peluk'",
     body: "Support wall anonim untuk berbagi cerita dan menerima virtual hug dari sesama pejuang.",
-    color: "from-rose-500/15 to-teal-500/10",
+    color: "from-rose-500/15 to-amber-500/10",
   },
   {
     icon: Lock,
     tag: "SEC-01",
     title: "Privacy Lock Guarantee",
     body: "PIN 4-digit, reset via Email OTP, dan jurnal terenkripsi end-to-end. Milikmu, 100% rahasia.",
-    color: "from-teal-500/15 to-amber-500/10",
+    color: "from-amber-500/15 to-rose-500/10",
   },
 ];
 
@@ -288,7 +288,7 @@ function MentoringSection() {
     <section id="mentoring" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
       <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-500/30 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 p-8 text-amber-950 shadow-[var(--shadow-soft)] sm:p-12 md:p-16">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange-400/40 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-teal-400/30 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-rose-400/30 blur-3xl" />
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-amber-950/15 px-3 py-1 text-xs font-bold text-amber-950">
@@ -357,7 +357,7 @@ function TestimonialsSection() {
 function FinalCTA() {
   return (
     <section id="cta" className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 sm:pb-28">
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-background to-teal-500/10 p-8 text-center shadow-[var(--shadow-soft)] sm:p-12 md:p-14">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-background to-rose-500/10 p-8 text-center shadow-[var(--shadow-soft)] sm:p-12 md:p-14">
         <Leaf className="mx-auto h-10 w-10 text-amber-500" />
         <h2 className="mt-4 font-display text-3xl font-black tracking-tight sm:text-4xl">
           Kamu Layak Sembuh — Dengan Cara yang Lembut.
@@ -391,8 +391,8 @@ function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <div className="relative overflow-hidden rounded-xl border border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm">
-                <img src="/logo.png" alt="Teman Move On Community" className="h-10 w-10 object-cover rounded-lg" />
+              <div className="relative overflow-hidden rounded-full border-2 border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm">
+                <img src="/logo-icon.png" alt="Teman Move On Community" className="h-10 w-10 object-cover rounded-full" />
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-display text-lg font-extrabold tracking-tight text-foreground">Teman Move On</span>

@@ -28,9 +28,9 @@ const RASA_STEPS = [
     title: "Rangkum Pelajaran & Pola",
     desc: "Temukan pesan tersembunyi di balik rasa sakit. Hubungkan pola pikirmu untuk melihat masalah dari sudut pandang baru.",
     prompt: "\"Pelajaran apa yang ingin disampaikan oleh emosi ini kepadamu?\"",
-    color: "from-teal-500/20 to-teal-500/5",
-    border: "border-teal-500/40",
-    badgeBg: "bg-teal-500 text-white",
+    color: "from-rose-500/20 to-rose-500/5",
+    border: "border-rose-500/40",
+    badgeBg: "bg-rose-500 text-white",
   },
   {
     letter: "A",
@@ -38,9 +38,9 @@ const RASA_STEPS = [
     title: "Ambil 1 Langkah Pemulihan",
     desc: "Tentukan aksi nyata kecil yang realistis untuk mengembalikan kendali atas harimu dan melangkah maju.",
     prompt: "\"1 hal lembut apa yang bisa kamu lakukan untuk dirimu dalam 10 menit ke depan?\"",
-    color: "from-emerald-500/20 to-emerald-500/5",
-    border: "border-emerald-500/40",
-    badgeBg: "bg-emerald-500 text-white",
+    color: "from-amber-500/20 to-amber-500/5",
+    border: "border-amber-500/40",
+    badgeBg: "bg-amber-500 text-amber-950 dark:text-amber-100",
   },
 ];
 
@@ -52,7 +52,7 @@ export function RasaFramework() {
     <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-500/20 bg-gradient-to-b from-card via-background to-amber-500/5 p-6 shadow-[var(--shadow-soft)] sm:p-10 md:p-12">
       {/* Background Ambient Lights */}
       <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-rose-500/10 blur-3xl" />
 
       <div className="relative text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 sm:text-sm">
@@ -109,8 +109,8 @@ export function RasaFramework() {
           </div>
 
           {/* Post-Session Mood Delta Widget */}
-          <div className="shrink-0 rounded-2xl border border-teal-500/30 bg-background/90 p-5 text-center shadow-sm md:w-64">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+          <div className="shrink-0 rounded-2xl border border-amber-500/30 bg-background/90 p-5 text-center shadow-sm md:w-64">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
               <TrendingDown className="h-4 w-4" /> Mood Delta Impact
             </div>
             <div className="mt-3 flex items-center justify-center gap-3">
@@ -122,11 +122,11 @@ export function RasaFramework() {
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
               <div className="text-center">
                 <span className="text-xs font-semibold text-muted-foreground">Sesudah</span>
-                <p className="font-display text-2xl font-black text-teal-500">3.4 / 10</p>
+                <p className="font-display text-2xl font-black text-amber-500">3.4 / 10</p>
                 <span className="text-[10px] text-muted-foreground">Ketenangan</span>
               </div>
             </div>
-            <div className="mt-3 inline-block rounded-full bg-teal-500/10 px-3 py-1 text-xs font-bold text-teal-700 dark:text-teal-300">
+            <div className="mt-3 inline-block rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
               ⚡ Rata-rata Penurunan: -2.5 Poin
             </div>
           </div>

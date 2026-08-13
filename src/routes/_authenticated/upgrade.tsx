@@ -323,7 +323,7 @@ function UpgradePage() {
       {/* Hero Section - Aligned with Teman Move On Logo Colors */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-amber-950/80 to-slate-950 p-6 sm:p-10 text-white shadow-2xl border border-amber-500/30">
         <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-rose-500/20 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-400/30">

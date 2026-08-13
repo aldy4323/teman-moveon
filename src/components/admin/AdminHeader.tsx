@@ -16,9 +16,9 @@ export function AdminHeader({ title }: { title: string }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border/70 bg-card/90 px-4 backdrop-blur sm:px-6">
       <div className="flex items-center gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-          <Shield className="h-5 w-5" />
-        </span>
+        <div className="relative overflow-hidden rounded-full border-2 border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm">
+          <img src="/logo-icon.png" alt="Teman Move On" className="h-9 w-9 object-cover rounded-full" />
+        </div>
         <div>
           <h1 className="font-display text-lg font-bold text-foreground sm:text-xl">{title}</h1>
           <p className="hidden text-xs text-muted-foreground sm:block">Back-Office Dashboard · Teman Move On</p>

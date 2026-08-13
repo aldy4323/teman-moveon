@@ -56,17 +56,17 @@ export function CommunityWallPreview() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[2.5rem] border border-teal-500/20 bg-gradient-to-b from-card via-background to-teal-500/5 p-6 shadow-[var(--shadow-soft)] sm:p-10 md:p-12">
+    <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-500/20 bg-gradient-to-b from-card via-background to-amber-500/5 p-6 shadow-[var(--shadow-soft)] sm:p-10 md:p-12">
       {/* Glow Effects */}
-      <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-rose-500/10 blur-3xl" />
 
       <div className="relative text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 sm:text-sm">
-          <Users className="h-4 w-4 text-teal-500" /> Komunitas Anonim · MEM-03
+        <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 sm:text-sm">
+          <Users className="h-4 w-4 text-amber-500" /> Komunitas Anonim · MEM-03
         </span>
         <h3 className="mt-4 font-display text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-          Ruang Aman <span className="text-gradient-teal">"Saling Peluk"</span> Tanpa Di-Judge
+          Ruang Aman <span className="text-gradient-brand">"Saling Peluk"</span> Tanpa Di-Judge
         </h3>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           Tempat berbagi rasa dan saling menguatkan secara anonim. Tekan tombol peluk untuk mengirimkan hangatnya dukungan moral.
@@ -78,12 +78,12 @@ export function CommunityWallPreview() {
         {posts.map((post) => (
           <div
             key={post.id}
-            className="group relative flex flex-col justify-between rounded-3xl border border-border bg-card/80 p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-md"
+            className="group relative flex flex-col justify-between rounded-3xl border border-border bg-card/80 p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md"
           >
             <div>
               <div className="flex items-center justify-between border-b border-border/60 pb-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5 font-semibold text-foreground">
-                  <ShieldCheck className="h-3.5 w-3.5 text-teal-500" /> {post.badge}
+                  <ShieldCheck className="h-3.5 w-3.5 text-amber-500" /> {post.badge}
                 </span>
                 <span>{post.time}</span>
               </div>

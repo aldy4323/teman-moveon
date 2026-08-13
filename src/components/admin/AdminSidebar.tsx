@@ -38,9 +38,9 @@ export function AdminSidebar({ activeTab, setActiveTab, counts }: AdminSidebarPr
   return (
     <aside className="w-full shrink-0 border-b border-border/70 bg-card p-3 md:w-64 md:border-b-0 md:border-r">
       <div className="mb-4 hidden items-center gap-2.5 px-3 py-2 md:flex">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-          <Leaf className="h-5 w-5" />
-        </span>
+        <div className="relative overflow-hidden rounded-full border-2 border-amber-400/60 bg-zinc-900 p-0.5 shadow-sm">
+          <img src="/logo-icon.png" alt="Teman Move On" className="h-9 w-9 object-cover rounded-full" />
+        </div>
         <div>
           <p className="font-display font-bold text-foreground">Teman Move On</p>
           <p className="text-[11px] text-muted-foreground">Admin Portal v2.0</p>

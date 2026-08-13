@@ -231,14 +231,12 @@ function AuthPage() {
   return (
     <div className="min-h-screen bg-hero-gradient px-4 py-12">
       <div className="mx-auto w-full max-w-md">
-        <Link to="/" className="mx-auto flex w-fit items-center gap-3 group">
-          <div className="relative overflow-hidden rounded-2xl border border-amber-400/50 bg-zinc-800 p-1 shadow-md transition group-hover:scale-105">
-            <img src="/logo.png" alt="Teman Move On Community" className="h-12 w-12 object-cover rounded-xl" />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-xl font-extrabold tracking-tight text-foreground">Teman Move On</span>
-            <span className="font-script text-base font-bold text-amber-500">Community</span>
-          </div>
+        <Link to="/" className="mx-auto flex flex-col items-center gap-2 group transition hover:scale-[1.02]">
+          <img
+            src="/logo.png"
+            alt="Teman Move On Community"
+            className="h-28 w-auto object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(245,158,11,0.25)]"
+          />
         </Link>
 
         <div className="mt-6 rounded-3xl border border-border/70 bg-card p-6 shadow-[var(--shadow-soft)]">

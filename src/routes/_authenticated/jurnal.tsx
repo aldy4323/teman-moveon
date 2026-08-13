@@ -28,7 +28,7 @@ const MOODS = [
   { name: "Marah", emoji: "😡", color: "border-rose-300 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200" },
   { name: "Kesepian", emoji: "🌌", color: "border-indigo-300 bg-indigo-50 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200" },
   { name: "Lelah", emoji: "😮‍💨", color: "border-purple-300 bg-purple-50 text-purple-900 dark:bg-purple-950/40 dark:text-purple-200" },
-  { name: "Tenang", emoji: "🌿", color: "border-teal-300 bg-teal-50 text-teal-900 dark:bg-teal-950/40 dark:text-teal-200" },
+  { name: "Tenang", emoji: "🌿", color: "border-emerald-300 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200" },
 ];
 
 const RASA_STEPS = [

@@ -35,7 +35,7 @@ export function PainCards() {
             onClick={() => setActive(isActive ? null : i)}
             className={`group relative overflow-hidden rounded-3xl border p-6 text-left transition-all duration-300 sm:p-7 ${
               isActive
-                ? "border-amber-500/50 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-teal-500/10 shadow-[var(--shadow-soft)] scale-[1.02]"
+                ? "border-amber-500/50 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-rose-500/10 shadow-[var(--shadow-soft)] scale-[1.02]"
                 : "border-border bg-card hover:border-amber-500/30 hover:shadow-xs"
             }`}
           >

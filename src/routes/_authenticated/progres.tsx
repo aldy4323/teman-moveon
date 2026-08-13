@@ -88,7 +88,7 @@ export function ProgresPage() {
             <h2 className="font-display text-lg font-bold">Tren Intensitas Emosi (30 Hari)</h2>
             <p className="text-xs text-muted-foreground">
               Garis <span className="font-semibold text-rose-500">merah/sebelum</span> vs Garis{" "}
-              <span className="font-semibold text-teal-600">hijau/sesudah</span> sesi jurnal.
+              <span className="font-semibold text-amber-600">kuning/sesudah</span> sesi jurnal.
             </p>
           </div>
         </div>

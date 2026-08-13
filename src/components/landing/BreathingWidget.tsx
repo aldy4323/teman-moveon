@@ -22,7 +22,7 @@ const PHASES: Phase[] = [
     name: "Hembuskan",
     sub: "Lepaskan beban",
     seconds: 8,
-    color: "from-teal-400 via-teal-500 to-teal-700",
+    color: "from-amber-500 via-rose-500 to-rose-600",
     desc: "Tiup perlahan lewat mulut. Lepaskan semua ketegangan.",
   },
 ];

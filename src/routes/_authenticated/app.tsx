@@ -119,7 +119,7 @@ function Dashboard() {
 
       {/* Upgrade Success Celebratory Banner */}
       {justUpgraded && (
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-700 via-teal-800 to-slate-900 p-5 text-white shadow-xl animate-fade-in border border-emerald-400/40">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-600 via-orange-600 to-rose-700 p-5 text-white shadow-xl animate-fade-in border border-amber-400/40">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/20 text-white shadow-xs">
@@ -129,7 +129,7 @@ function Dashboard() {
                 <h2 className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
                   🎉 Upgrade Membership Berhasil!
                 </h2>
-                <p className="text-xs text-emerald-100 leading-relaxed">
+                <p className="text-xs text-amber-100 leading-relaxed">
                   Selamat! Paket keanggotaan <strong className="uppercase text-amber-300 font-extrabold">{justUpgraded}</strong> kamu telah aktif.
                   {expiresDateStr && <> Masa berlaku hingga <strong className="text-white">{expiresDateStr}</strong>.</>}
                 </p>
